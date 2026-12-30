@@ -1,0 +1,25 @@
+{
+  "status": 200,
+  "seconds": 91,
+  "jobId": "1798620115511-tus9e5",
+  "file": "verify/results/export-7s-60fps-9x16.mp4",
+  "bytes": 1354017,
+  "error": null,
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1080,
+        "height": 1920,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "60/1",
+        "nb_read_frames": "420"
+      }
+    ],
+    "format": {
+      "duration": "7.000000"
+    }
+  }
+}

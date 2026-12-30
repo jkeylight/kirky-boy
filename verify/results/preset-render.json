@@ -1,0 +1,30 @@
+{
+  "preset": {
+    "lineHeight": 0.95,
+    "letterSpacing": "0.04em",
+    "uppercase": true,
+    "durationMs": 900,
+    "easing": "cubic-bezier(0.65,0,0.35,1)"
+  },
+  "layoutSent": "split-h",
+  "results": [
+    {
+      "run": "A-preset",
+      "status": 200,
+      "seconds": 43,
+      "jobId": "1798617363417-7jrusc",
+      "file": "verify/results/preset-A-preset-5s-30fps-1x1.mp4",
+      "bytes": 1182790,
+      "error": null
+    },
+    {
+      "run": "B-no-preset",
+      "status": 200,
+      "seconds": 24,
+      "jobId": "1798617406185-m4je9y",
+      "file": "verify/results/preset-B-no-preset-5s-30fps-1x1.mp4",
+      "bytes": 1166716,
+      "error": null
+    }
+  ]
+}

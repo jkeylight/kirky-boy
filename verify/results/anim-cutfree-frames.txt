@@ -1,0 +1,18 @@
+none: 150 frames, size 1080x1080
+  frames 0-119 (0-3.97 s): max change 0.001, frames with change > 0.01: 0
+  windows with change: none
+  mean luma: min 1.00 max 1.00 range 0.00
+  end card (frames 120-149): max change 1.004
+
+neon: 150 frames, size 1080x1080
+  frames 0-119 (0-3.97 s): max change 1.705, frames with change > 0.01: 9
+  windows with change: 0.03-0.57 s
+  mean luma: min 0.00 max 1.70 range 1.70
+  end card (frames 120-149): max change 1.704
+
+shake: 150 frames, size 1080x1080
+  frames 0-119 (0-3.97 s): max change 1.666, frames with change > 0.01: 37
+  windows with change: 0.00-0.60 s, 2.97-3.60 s
+  mean luma: min 1.00 max 1.01 range 0.01
+  end card (frames 120-149): max change 1.006
+

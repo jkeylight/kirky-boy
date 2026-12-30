@@ -1,0 +1,107 @@
+{
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "name": "approval: creative approved before cover work",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cover: tab opens with no video yet",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cover: \"Use last render\" disabled before any render",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "cover: MP4 loads and reports a duration",
+      "pass": true,
+      "detail": "duration=5"
+    },
+    {
+      "name": "crop: 3:4 overlay inside 9:16 (height 75%, top 12.5%)",
+      "pass": true,
+      "detail": "{\"top\":\"12.5%\",\"height\":\"75%\",\"width\":\"100%\"}"
+    },
+    {
+      "name": "crop: dashed safe boundary is drawn",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "scrub: timecode follows the slider",
+      "pass": true,
+      "detail": "2.00 s / 5.00 s"
+    },
+    {
+      "name": "preview: cover is 1080×1440 (3:4)",
+      "pass": true,
+      "detail": "{\"w\":1080,\"h\":1440}"
+    },
+    {
+      "name": "preview: status says the frame was set at 2.00 s",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "export: file is a PNG",
+      "pass": true,
+      "detail": "kirkyboy-cover-3x4-2_00s.png"
+    },
+    {
+      "name": "export: PNG is 1080×1440",
+      "pass": true,
+      "detail": "{\"sig\":true,\"w\":1080,\"h\":1440}"
+    },
+    {
+      "name": "replace: status confirms the new frame and approval unchanged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "replace: cover-stage still says approved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "replace: creative stays approved after replacing the cover",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "replace: no export/render request was sent",
+      "pass": true,
+      "detail": "posts=0"
+    },
+    {
+      "name": "persist: cover restored after restart and reopen",
+      "pass": true,
+      "detail": "{\"w\":1080,\"h\":1440}"
+    },
+    {
+      "name": "persist: restored cover is the replaced frame (3.60 s)",
+      "pass": true,
+      "detail": "COVER (INSTAGRAM 3:4 GRID)\n1080×1440 PNG · frame at 3.60 s · dashed line = crop-safe area (6% inset)\nExport cover (.png)\nRemove cover\nThe cover is saved with the project. Replacing it never re-renders"
+    },
+    {
+      "name": "persist: reopened project needs a new approval (approval is not saved)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "persist: reopened cover exports as 1080×1440 PNG",
+      "pass": true,
+      "detail": "{\"sig\":true,\"w\":1080,\"h\":1440}"
+    },
+    {
+      "name": "no JS page errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "jsErrors": []
+}

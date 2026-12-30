@@ -1,0 +1,34 @@
+PASS  session 1: scrape ran once  [scrapeCalls=1]
+PASS  session 1: uploaded photos added to the list  [thumbs=5]
+PASS  session 1: uploaded logo shown
+PASS  session 1: save as new reports saved
+PASS  session 1: one project listed  [rows=1]
+PASS  session 1: files stored as assets (scraped + uploads + logo)  [assets=7]
+PASS  session 1: header shows the project name, not dirty  [Phase 3 Test]
+PASS  session 1: Clear All clears the brand  [brand=""]
+PASS  session 1: Clear All detaches the project  [Projects]
+PASS  session 1: reopen restores brand name  [brand="Project Test Brand"]
+PASS  session 1: reopen restores image list  [thumbs=5 want 5]
+PASS  session 1: reopen restores logo
+PASS  session 1: reopen needs a new approval
+PASS  session 1: reopen is clean (not dirty)  [Phase 3 Test]
+PASS  session 1: reopen did not scrape  [scrapeCalls=1]
+PASS  session 1: edit marks the project unsaved  [Phase 3 Test •]
+PASS  session 1: save changes clears the unsaved mark  [Phase 3 Test]
+PASS  session 1: still one project (overwritten, not duplicated)  [records=1]
+PASS  restart: project survives the browser restart
+PASS  restart: brand name restored
+PASS  restart: headline edit restored
+PASS  restart: image list restored  [thumbs=5]
+PASS  restart: no scrape needed  [scrapeCalls=1]
+PASS  rerender: approval is possible (no blocking errors)
+PASS  rerender: approved after reopen
+PASS  rerender: MP4 downloaded from the reopened project  [1029820 bytes, posts=1]
+PASS  rerender: MP4 is H.264 1080×1920 at 30 fps, 5 s  [h264,1080,1920,30/1 | 5.000000]
+PASS  delete: project removed from the list
+PASS  delete: unused assets are cleared  [assets=0]
+PASS  invalid: newer-schema and wrong-kind records are not listed  [rows=0]
+PASS  invalid: records stay in storage (not deleted silently)  [raw=2]
+PASS  no JS page errors during the flow
+
+32/32 checks passed

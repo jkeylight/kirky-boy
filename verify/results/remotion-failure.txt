@@ -1,0 +1,16 @@
+PASS  export: Remotion failure returns HTTP 500  [500 after 24s]
+PASS  export: response carries the client job id  [1798619676926-failacwf]
+PASS  export: response has a non-empty error from Remotion  [ TypeError  props.images is not iterable
+]
+PASS  export: error is not the injected test message
+PASS  status: job is "failed"  [failed]
+PASS  status: failed job stores the same error  [ TypeError  props.images is not iterable
+]
+PASS  status: no output file is recorded
+PASS  file: a failed job has no file to download (409)  [409]
+PASS  disk: no MP4 was written  [/home/user/kirkyboy-app/out/kirkyboy-1x1-1798619676926-failacwf.mp4]
+
+9/9 checks passed
+job 1798619676926-failacwf
+error (tail):  TypeError  props.images is not iterable
+

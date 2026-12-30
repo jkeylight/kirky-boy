@@ -1,0 +1,42 @@
+PASS  framing: zoom 1.30× shown for 9:16  [FRAMING · 9:16
+Zoom
+1.30×
+Pan X
+0%
+Pan Y
+0%
+Reset framing
+Framing applies to thi]
+PASS  framing: preview image gets scale(1.3) for 9:16
+PASS  framing: 4:5 keeps its own framing (1.00×)  [FRAMING · 4:5
+Zoom
+1.00×
+Pan X
+0%
+Pan Y
+0%
+Reset framing
+Framing applies to this]
+PASS  framing: 4:5 preview is not zoomed by 9:16 framing
+PASS  approval: 4:5 not approved yet  [Not approved. Rendering is locked until you approve.]
+PASS  approval: 9:16 approved (with its framing)  [Approved. Rendering is unlocked for this exact creative.]
+PASS  approval: 4:5 framing change leaves 9:16 approved  [Approved. Rendering is unlocked for this exact creative.]
+PASS  batch: blocked while 4:5 is selected but not approved  [Render 2 formats]
+PASS  approval: 4:5 approved  [Approved. Rendering is unlocked for this exact creative.]
+PASS  approval: 1:1 approved  [Approved. Rendering is unlocked for this exact creative.]
+PASS  batch: all three selected and approved, button enabled  [Render 3 formats]
+PASS  batch: a copy edit blocks the batch again  [Render 3 formats]
+PASS  batch: restoring the exact copy unlocks the batch again  [Render 3 formats]
+PASS  render: exactly three formats selected before the batch  [selected=3]
+PASS  render: three formats reported  [9:16 · error · Command failed: /usr/bin/node /home/user/kirkyboy-app/node_modules/@remotion/cli/remotion-cli.js render remotion/index.ts Kirkyboy-9x16-Reels /ho]
+FAIL  render: every format done (no errors)  [9:16 · error · Command failed: /usr/bin/node /home/user/kirkyboy-app/node_modules/@remotion/cli/remotion-cli.js render remotion/index.ts Kirkyboy-9x16-Reels /ho]
+PASS  render: took 3264 s
+FAIL  render: requests one format at a time in order 9:16, 4:5, 1:1  [["9:16","4:5"]]
+PASS  render: 9:16 request carries its framing (zoom 1.3)  [{"zoom":1.3,"x":0,"y":0}]
+PASS  render: 4:5 request carries its own framing (pan X 5, zoom 1)  [{"zoom":1,"x":5,"y":0}]
+FAIL  render: 1:1 request carries the default framing
+FAIL  render: three MP4 files downloaded
+PASS  no JS page errors
+
+19/23 passed
+EXIT 1

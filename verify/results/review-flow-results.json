@@ -1,0 +1,132 @@
+[
+  {
+    "name": "scrape opens the review stage",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "scraped images appear as thumbnails",
+    "pass": true,
+    "detail": "thumbs=3"
+  },
+  {
+    "name": "header shows \"Review & approve\" before approval",
+    "pass": true,
+    "detail": "Review & approve"
+  },
+  {
+    "name": "header button does not POST /api/export before approval",
+    "pass": true,
+    "detail": "posts=0"
+  },
+  {
+    "name": "status line explains approval is needed",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Render MP4 is disabled before approval",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "quality check list is rendered",
+    "pass": true,
+    "detail": "Image 3 (823×455) is upscaled 4.2× for 9:16; it may look soft."
+  },
+  {
+    "name": "move down swaps the first two images",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "remove drops one image",
+    "pass": true,
+    "detail": "count=2"
+  },
+  {
+    "name": "restore scraped set brings all images back",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "empty brand name -> missing-text warning",
+    "pass": true,
+    "detail": "Brand name is switched on but empty.\nImage 3 (823×455) is upscaled 4.2× for 9:16; it may look soft."
+  },
+  {
+    "name": "warnings show an acknowledgement checkbox",
+    "pass": true,
+    "detail": "checkboxes=1"
+  },
+  {
+    "name": "unbreakable 60-char headline -> text-cutoff error",
+    "pass": true,
+    "detail": "\"WWWWWWWWWWWWWWWWWWWWWWWWWWWW…\" runs past the frame edge and will be cut off.\nImage 3 (823×455) is upscaled 4.2× for 9:16; it may look soft."
+  },
+  {
+    "name": "no errors left before approval",
+    "pass": true,
+    "detail": "0 errors\n1 warning\n0 notes"
+  },
+  {
+    "name": "Approve creative is enabled once warnings are acknowledged",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "approval shows approved state",
+    "pass": true,
+    "detail": "Approved. Rendering is unlocked for this exact creative."
+  },
+  {
+    "name": "header switches to \"Export .mp4\" after approval",
+    "pass": true,
+    "detail": "Export .mp4"
+  },
+  {
+    "name": "Render MP4 is enabled after approval",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "editing copy revokes approval",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "restoring the exact approved copy restores approval",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "Revoke approval locks rendering again",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "re-approved",
+    "pass": true,
+    "detail": ""
+  },
+  {
+    "name": "changing fps/duration in studio revokes approval",
+    "pass": true,
+    "detail": "Review & approve"
+  },
+  {
+    "name": "approved render POSTs once and downloads an MP4",
+    "pass": true,
+    "detail": "/tmp/kb/review-flow/kirkyboy-9x16.mp4 1534714 bytes"
+  },
+  {
+    "name": "MP4 probe with ffprobe",
+    "pass": false,
+    "detail": "Error: spawnSync ffprobe ENOENT"
+  },
+  {
+    "name": "no JS page errors during the flow",
+    "pass": true,
+    "detail": ""
+  }
+]

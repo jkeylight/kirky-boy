@@ -1,0 +1,1383 @@
+{
+  "generatedFrom": {
+    "templateMaker": "/home/user/kirkyboy-template-maker",
+    "kirkyboy": "/home/user/kirkyboy-app"
+  },
+  "rules": {
+    "style": "FULLY if the layout is drawn and every render field (layout, bg, fg, letterSpacing, uppercase, scrimOpacity, imageFilter, cutSpeed) is read by the app. PARTIALLY if the layout is not in KNOWN_LAYOUTS but has a nearest drawn layout in LAYOUT_ALIAS (the row names it). UNSUPPORTED if there is no entry in KNOWN_LAYOUTS or LAYOUT_ALIAS. Authoring-only fields (motion, accent, family, id, name, description) do not affect status.",
+    "typography": "Motion (from ANIM_KIND and ANIM_STATUS): FULL if the kind draws its described motion; PARTIAL if ANIM_STATUS lists what is not drawn; UNSUPPORTED if the name is unknown or its element is not drawn. Overall: FULLY only if motion is FULL and every field is applied (fontFamily, fontWeight, animation, scale are applied; lineHeight, letterSpacing, uppercase, durationMs, easing are not). UNSUPPORTED if the animation is unknown.",
+    "fx": "FULLY if FX_SUPPORT is export; PARTIALLY if preview-only; UNSUPPORTED if unsupported or not listed."
+  },
+  "counts": {
+    "templateMaker": {
+      "style": 55,
+      "typography": 50,
+      "cinematicFx": 27
+    },
+    "kirkyboyBuiltIn": {
+      "style": 17,
+      "typography": 6,
+      "fxSupportIds": 27,
+      "knownLayouts": 17,
+      "animKinds": 74
+    },
+    "overlapById": {
+      "style": 0,
+      "typography": 0
+    },
+    "fxIds": {
+      "onlyInKirkyboy": [],
+      "onlyInTemplateMaker": []
+    },
+    "styleStatus": {
+      "full": 21,
+      "partial": 34,
+      "unsupported": 0
+    },
+    "typographyStatus": {
+      "full": 19,
+      "partial": 16,
+      "unsupported": 15
+    },
+    "typographyMotion": {
+      "full": 19,
+      "partial": 16,
+      "unsupported": 15
+    },
+    "fxStatus": {
+      "full": 15,
+      "partial": 1,
+      "unsupported": 11
+    },
+    "styleReads": {
+      "layout": true,
+      "bg": true,
+      "fg": true,
+      "letterSpacing": true,
+      "uppercase": true,
+      "scrimOpacity": true,
+      "imageFilter": true,
+      "cutSpeed": true
+    }
+  },
+  "styles": [
+    {
+      "id": "style/fast-hook/pinned-logo",
+      "name": "Pinned Logo",
+      "family": "Fast Hook & Strobe",
+      "layout": "pinned-logo",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/fast-hook/flash-strobe",
+      "name": "Flash Strobe",
+      "family": "Fast Hook & Strobe",
+      "layout": "flash-cut",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/fast-hook/rapid-invert",
+      "name": "Rapid Invert",
+      "family": "Fast Hook & Strobe",
+      "layout": "flash-cut",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/fast-hook/heartbeat-zoom",
+      "name": "Heartbeat Zoom",
+      "family": "Fast Hook & Strobe",
+      "layout": "pinned-logo",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/fast-hook/shutter-blink",
+      "name": "Shutter Blink",
+      "family": "Fast Hook & Strobe",
+      "layout": "flash-cut",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/editorial/slow-kenburns",
+      "name": "Slow Ken Burns",
+      "family": "Editorial & Luxury",
+      "layout": "editorial-kenburns",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/editorial/magazine-cover",
+      "name": "Magazine Cover",
+      "family": "Editorial & Luxury",
+      "layout": "magazine-cover",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/editorial/gallery-frame",
+      "name": "Gallery Frame",
+      "family": "Editorial & Luxury",
+      "layout": "gallery-frame",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"gallery-frame\" is not drawn; drawn as \"minimal-dark\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/editorial/letterbox-cinema",
+      "name": "Letterbox Cinema",
+      "family": "Editorial & Luxury",
+      "layout": "letterbox",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"letterbox\" is not drawn; drawn as \"minimal-dark\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/editorial/archival-index",
+      "name": "Archival Index",
+      "family": "Editorial & Luxury",
+      "layout": "index",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"index\" is not drawn; drawn as \"minimal-light\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/kinetic/beat-punch",
+      "name": "Beat Punch",
+      "family": "Kinetic & Motion",
+      "layout": "kinetic-punch",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/kinetic/wipe-horizontal",
+      "name": "Wipe Horizontal",
+      "family": "Kinetic & Motion",
+      "layout": "wipe-h",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"wipe-h\" is not drawn; drawn as \"split-screen\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/kinetic/wipe-vertical",
+      "name": "Wipe Vertical",
+      "family": "Kinetic & Motion",
+      "layout": "wipe-v",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"wipe-v\" is not drawn; drawn as \"split-screen\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/kinetic/whip-pan",
+      "name": "Whip Pan",
+      "family": "Kinetic & Motion",
+      "layout": "whip-pan",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"whip-pan\" is not drawn; drawn as \"flash-cut\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/kinetic/parallax-drift",
+      "name": "Parallax Drift",
+      "family": "Kinetic & Motion",
+      "layout": "parallax",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"parallax\" is not drawn; drawn as \"editorial-kenburns\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/split/dual-vertical",
+      "name": "Dual Vertical Split",
+      "family": "Split & Geometry",
+      "layout": "split-screen",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/split/horizontal-split",
+      "name": "Horizontal Split",
+      "family": "Split & Geometry",
+      "layout": "split-h",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"split-h\" is not drawn; drawn as \"split-screen\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/split/diagonal-slice",
+      "name": "Diagonal Slice",
+      "family": "Split & Geometry",
+      "layout": "diagonal",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"diagonal\" is not drawn; drawn as \"split-screen\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/split/rule-of-thirds",
+      "name": "Rule of Thirds",
+      "family": "Split & Geometry",
+      "layout": "thirds",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"thirds\" is not drawn; drawn as \"triptych\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/split/offset-duotone",
+      "name": "Offset Duotone",
+      "family": "Split & Geometry",
+      "layout": "offset-duotone",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"offset-duotone\" is not drawn; drawn as \"split-screen\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/grid/contact-2x2",
+      "name": "2×2 Contact Sheet",
+      "family": "Grid & Collage",
+      "layout": "grid-2x2",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"grid-2x2\" is not drawn; drawn as \"triptych\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/grid/triptych-strip",
+      "name": "Triptych Strip",
+      "family": "Grid & Collage",
+      "layout": "triptych",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/grid/wall-3x3",
+      "name": "3×3 Wall",
+      "family": "Grid & Collage",
+      "layout": "grid-3x3",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"grid-3x3\" is not drawn; drawn as \"grid-flash\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/grid/polaroid-scatter",
+      "name": "Polaroid Scatter",
+      "family": "Grid & Collage",
+      "layout": "polaroid",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"polaroid\" is not drawn; drawn as \"magazine-cover\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/grid/checkerboard-flash",
+      "name": "Checkerboard Flash",
+      "family": "Grid & Collage",
+      "layout": "checker",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"checker\" is not drawn; drawn as \"grid-flash\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/minimal/quiet-dark",
+      "name": "Quiet Dark",
+      "family": "Minimal & Clean",
+      "layout": "minimal-dark",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/minimal/gallery-light",
+      "name": "Gallery Light",
+      "family": "Minimal & Clean",
+      "layout": "minimal-light",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/minimal/monochrome-ink",
+      "name": "Monochrome Ink",
+      "family": "Minimal & Clean",
+      "layout": "minimal-light",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/minimal/paper-cream",
+      "name": "Paper Cream",
+      "family": "Minimal & Clean",
+      "layout": "minimal-light",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/minimal/negative-space",
+      "name": "Negative Space",
+      "family": "Minimal & Clean",
+      "layout": "minimal-dark",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/social/hook-body-cta",
+      "name": "Hook · Body · CTA",
+      "family": "Social & Reels Native",
+      "layout": "reel-story-cta",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/social/story-frame",
+      "name": "Story Frame",
+      "family": "Social & Reels Native",
+      "layout": "story",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"story\" is not drawn; drawn as \"reel-story-cta\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/social/sticker-card",
+      "name": "Sticker Card",
+      "family": "Social & Reels Native",
+      "layout": "sticker",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"sticker\" is not drawn; drawn as \"magazine-cover\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/social/progress-reel",
+      "name": "Progress Bar Reel",
+      "family": "Social & Reels Native",
+      "layout": "progress",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"progress\" is not drawn; drawn as \"editorial-kenburns\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/social/safe-zone-editorial",
+      "name": "Safe-Zone Editorial",
+      "family": "Social & Reels Native",
+      "layout": "safe-zone",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"safe-zone\" is not drawn; drawn as \"minimal-dark\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/film/super8-border",
+      "name": "Super 8 Border",
+      "family": "Film & Analog",
+      "layout": "super8",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"super8\" is not drawn; drawn as \"film-grain\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/film/35mm-sprocket",
+      "name": "35mm Sprocket",
+      "family": "Film & Analog",
+      "layout": "sprocket",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"sprocket\" is not drawn; drawn as \"film-grain\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/film/halftone-print",
+      "name": "Halftone Print",
+      "family": "Film & Analog",
+      "layout": "halftone",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"halftone\" is not drawn; drawn as \"film-grain\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/film/sepia-fade",
+      "name": "Sepia Fade",
+      "family": "Film & Analog",
+      "layout": "sepia",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"sepia\" is not drawn; drawn as \"film-grain\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/film/vignette-pulse",
+      "name": "Vignette Pulse",
+      "family": "Film & Analog",
+      "layout": "vignette",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"vignette\" is not drawn; drawn as \"minimal-dark\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/glitch/rgb-split",
+      "name": "RGB Chromatic Split",
+      "family": "Glitch & Cyber",
+      "layout": "rgb-split",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"rgb-split\" is not drawn; drawn as \"flash-cut\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/glitch/scanline-crt",
+      "name": "Scanline CRT",
+      "family": "Glitch & Cyber",
+      "layout": "crt",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"crt\" is not drawn; drawn as \"film-grain\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/glitch/data-mosh",
+      "name": "Data Mosh Flash",
+      "family": "Glitch & Cyber",
+      "layout": "mosh",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"mosh\" is not drawn; drawn as \"flash-cut\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/glitch/signal-jitter",
+      "name": "Signal Jitter",
+      "family": "Glitch & Cyber",
+      "layout": "jitter",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"jitter\" is not drawn; drawn as \"flash-cut\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/glitch/duotone-matrix",
+      "name": "Duotone Matrix",
+      "family": "Glitch & Cyber",
+      "layout": "matrix",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"matrix\" is not drawn; drawn as \"grid-flash\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/showcase/full-bleed-scroll",
+      "name": "Full-Bleed Scroll",
+      "family": "Showcase & UI",
+      "layout": "scroll",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"scroll\" is not drawn; drawn as \"editorial-kenburns\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/showcase/floating-card",
+      "name": "Floating Card",
+      "family": "Showcase & UI",
+      "layout": "floating-card",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"floating-card\" is not drawn; drawn as \"magazine-cover\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/showcase/phone-frame",
+      "name": "Phone Frame",
+      "family": "Showcase & UI",
+      "layout": "phone",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"phone\" is not drawn; drawn as \"reel-story-cta\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/showcase/laptop-frame",
+      "name": "Laptop Frame",
+      "family": "Showcase & UI",
+      "layout": "laptop",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"laptop\" is not drawn; drawn as \"split-screen\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/showcase/before-after-wipe",
+      "name": "Before / After Wipe",
+      "family": "Showcase & UI",
+      "layout": "before-after",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "layout \"before-after\" is not drawn; drawn as \"split-screen\" (nearest layout, LAYOUT_ALIAS)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/carousel/panorama-swipe",
+      "name": "Panorama Swipe",
+      "family": "Panorama Carousel",
+      "layout": "carousel-panorama",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/carousel/continuity-reveal",
+      "name": "Continuity Reveal",
+      "family": "Panorama Carousel",
+      "layout": "carousel-continuity",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/carousel/seam-cut",
+      "name": "Seam Cut",
+      "family": "Panorama Carousel",
+      "layout": "carousel-seam-cut",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/carousel/slow-pan",
+      "name": "Slow Pan",
+      "family": "Panorama Carousel",
+      "layout": "carousel-slow-pan",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "style/carousel/edge-match",
+      "name": "Edge Match",
+      "family": "Panorama Carousel",
+      "layout": "carousel-edge-match",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    }
+  ],
+  "typography": [
+    {
+      "id": "type/fade/fade-rise",
+      "name": "Fade Rise",
+      "family": "Entrance Fades",
+      "animation": "fade-rise",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/fade/fade-drop",
+      "name": "Fade Drop",
+      "family": "Entrance Fades",
+      "animation": "fade-drop",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/fade/blur-focus",
+      "name": "Blur Focus-In",
+      "family": "Entrance Fades",
+      "animation": "blur-in",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: no defocus blur (transform and opacity only); the headline rises and fades in"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/fade/soft-dissolve",
+      "name": "Soft Dissolve",
+      "family": "Entrance Fades",
+      "animation": "dissolve",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/fade/horizon-reveal",
+      "name": "Horizon Reveal",
+      "family": "Entrance Fades",
+      "animation": "horizon",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: no mask edges; the headline opens from its centre line"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/scale/beat-punch",
+      "name": "Beat Punch",
+      "family": "Scale & Punch",
+      "animation": "punch",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/scale/elastic-pop",
+      "name": "Elastic Pop",
+      "family": "Scale & Punch",
+      "animation": "pop",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: uses the 7% overshoot of punch, not an elastic curve (anti-slop rule)"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/scale/zoom-slam",
+      "name": "Zoom Slam",
+      "family": "Scale & Punch",
+      "animation": "slam",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: no motion blur; zooms from 200% to 100%"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/scale/shrink-settle",
+      "name": "Shrink Settle",
+      "family": "Scale & Punch",
+      "animation": "settle",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/scale/pulse-breathe",
+      "name": "Pulse Breathe",
+      "family": "Scale & Punch",
+      "animation": "breathe",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/tracking/luxury-expand",
+      "name": "Luxury Expand",
+      "family": "Tracking & Spacing",
+      "animation": "expand",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/tracking/tight-compress",
+      "name": "Tight Compress",
+      "family": "Tracking & Spacing",
+      "animation": "compress",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/tracking/accordion-line",
+      "name": "Accordion Line",
+      "family": "Tracking & Spacing",
+      "animation": "accordion",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: per-line tracking sequence is not drawn; the whole headline tracks together"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/tracking/split-kerning",
+      "name": "Split Kerning",
+      "family": "Tracking & Spacing",
+      "animation": "kerning",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: per-letter anchors are not drawn; all letters track together"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/tracking/wide-cinema",
+      "name": "Wide Cinema",
+      "family": "Tracking & Spacing",
+      "animation": "cinema",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: tracking holds; the letterbox frame comes from the FX choice, not this animation"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/slide/slide-left",
+      "name": "Slide Left",
+      "family": "Directional Slides",
+      "animation": "slide-left",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/slide/slide-right",
+      "name": "Slide Right",
+      "family": "Directional Slides",
+      "animation": "slide-right",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/slide/curtain-up",
+      "name": "Curtain Up",
+      "family": "Directional Slides",
+      "animation": "curtain",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: no mask; the headline rises into place instead of lifting from a curtain"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/slide/diagonal-drift",
+      "name": "Diagonal Drift",
+      "family": "Directional Slides",
+      "animation": "diagonal",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/slide/stacked-cascade",
+      "name": "Stacked Cascade",
+      "family": "Directional Slides",
+      "animation": "cascade",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: no stacked-line stagger; the headline fades as one block"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/word/strobe-words",
+      "name": "Strobe Words",
+      "family": "Word-by-Word / Kinetic",
+      "animation": "strobe-words",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: strobes the whole headline; word-by-word cuts are not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/word/typewriter",
+      "name": "Typewriter Reveal",
+      "family": "Word-by-Word / Kinetic",
+      "animation": "typewriter",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: per-character reveal and caret are not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/word/word-swap",
+      "name": "Word Swap",
+      "family": "Word-by-Word / Kinetic",
+      "animation": "swap",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: word swap inside a fixed lockup is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/word/scramble-decode",
+      "name": "Scramble Decode",
+      "family": "Word-by-Word / Kinetic",
+      "animation": "scramble",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: character decode needs per-character text replacement; not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/word/highlight-sweep",
+      "name": "Highlight Sweep",
+      "family": "Word-by-Word / Kinetic",
+      "animation": "sweep",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: accent bar element is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/distort/glitch-rgb",
+      "name": "Glitch RGB",
+      "family": "Distortion & Edge",
+      "animation": "glitch",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/distort/shear-skew",
+      "name": "Shear Skew",
+      "family": "Distortion & Edge",
+      "animation": "shear",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/distort/flicker-neon",
+      "name": "Flicker Neon",
+      "family": "Distortion & Edge",
+      "animation": "neon",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/distort/shake-impact",
+      "name": "Shake Impact",
+      "family": "Distortion & Edge",
+      "animation": "shake",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/distort/wave-ripple",
+      "name": "Wave Ripple",
+      "family": "Distortion & Edge",
+      "animation": "wave",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: bobs the whole headline; the per-letter ripple is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/lockup/oversized-masthead",
+      "name": "Oversized Masthead",
+      "family": "Layout Lockups",
+      "animation": "masthead",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: the oversized top-third placement is not drawn; the headline settles at the template position"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/lockup/corner-stamp",
+      "name": "Corner Stamp",
+      "family": "Layout Lockups",
+      "animation": "stamp",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: stamp label element is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/lockup/ticker-marquee",
+      "name": "Ticker Marquee",
+      "family": "Layout Lockups",
+      "animation": "ticker",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: scrolling ticker tape element is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/lockup/vertical-spine",
+      "name": "Vertical Spine",
+      "family": "Layout Lockups",
+      "animation": "spine",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: vertical placement along the left edge is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/lockup/outlined-stroke",
+      "name": "Outlined Stroke",
+      "family": "Layout Lockups",
+      "animation": "stroke",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: hollow outline needs text-stroke styling; not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/contrast/invert-cut",
+      "name": "Invert Cut",
+      "family": "Contrast & Color",
+      "animation": "invert",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: frame colour inversion is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/contrast/pill-badge-pop",
+      "name": "Pill Badge Pop",
+      "family": "Contrast & Color",
+      "animation": "pill",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: pill badge element is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/contrast/underline-draw",
+      "name": "Underline Draw",
+      "family": "Contrast & Color",
+      "animation": "underline",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: underline element is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/contrast/box-mask-wipe",
+      "name": "Box Mask Wipe",
+      "family": "Contrast & Color",
+      "animation": "mask",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: no solid box mask; the headline scales open from its centre"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/contrast/duotone-swap",
+      "name": "Duotone Swap",
+      "family": "Contrast & Color",
+      "animation": "duotone",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: the beat changes opacity only; the colour swap is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/ambient/gentle-float",
+      "name": "Gentle Float",
+      "family": "Ambient Loops",
+      "animation": "float",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/ambient/pendulum-sway",
+      "name": "Pendulum Sway",
+      "family": "Ambient Loops",
+      "animation": "sway",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/ambient/orbit-drift",
+      "name": "Orbit Drift",
+      "family": "Ambient Loops",
+      "animation": "orbit",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/ambient/slow-roll",
+      "name": "Slow Roll",
+      "family": "Ambient Loops",
+      "animation": "roll",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: tilt only; the vertical credits crawl is not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/ambient/breathing-opacity",
+      "name": "Breathing Opacity",
+      "family": "Ambient Loops",
+      "animation": "opacity",
+      "motion": "FULL",
+      "status": "FULLY SUPPORTED",
+      "missing": [],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/editorial/serif-mono-meta",
+      "name": "Serif + Mono Meta",
+      "family": "Editorial Pairings",
+      "animation": "serif-mono",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: second typeface and monospace metadata are not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/editorial/heavy-sans-thin-cap",
+      "name": "Heavy Sans + Thin Cap",
+      "family": "Editorial Pairings",
+      "animation": "heavy-thin",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: needs a second thin caption element and weight; not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/editorial/italic-accent",
+      "name": "Italic Accent",
+      "family": "Editorial Pairings",
+      "animation": "italic",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: italic accent word needs per-word styling; not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/editorial/numbered-index",
+      "name": "Numbered Index 01–04",
+      "family": "Editorial Pairings",
+      "animation": "index",
+      "motion": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "missing": [
+        "motion UNSUPPORTED: numbered lines 01–04 are not drawn"
+      ],
+      "fxDependencies": []
+    },
+    {
+      "id": "type/editorial/quote-attribution",
+      "name": "Quote Attribution",
+      "family": "Editorial Pairings",
+      "animation": "quote",
+      "motion": "PARTIAL",
+      "status": "PARTIALLY SUPPORTED",
+      "missing": [
+        "motion PARTIAL: the attribution line is not drawn; the quote rises as one block"
+      ],
+      "fxDependencies": []
+    }
+  ],
+  "fx": [
+    {
+      "id": "fx/camera/speed-ramp",
+      "name": "Speed Ramp",
+      "category": "camera",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/camera/impact-shake",
+      "name": "Impact Shake",
+      "category": "camera",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/camera/rack-focus",
+      "name": "Rack Focus",
+      "category": "camera",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/camera/handheld-drift",
+      "name": "Handheld Drift",
+      "category": "camera",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/camera/slow-mo-burst",
+      "name": "Slow-Mo Burst",
+      "category": "camera",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/transition/whip-pan",
+      "name": "Whip Pan",
+      "category": "transition",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/transition/iris-reveal",
+      "name": "Iris Reveal",
+      "category": "transition",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/transition/vertical-slit",
+      "name": "Vertical Slit",
+      "category": "transition",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/transition/luma-flash",
+      "name": "Luma Flash",
+      "category": "transition",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/transition/match-cut-zoom",
+      "name": "Match-Cut Zoom",
+      "category": "transition",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/texture/film-grain-8mm",
+      "name": "Film Grain · 8mm",
+      "category": "texture",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/texture/film-grain-16mm",
+      "name": "Film Grain · 16mm",
+      "category": "texture",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/texture/film-grain-35mm",
+      "name": "Film Grain · 35mm",
+      "category": "texture",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/texture/light-leaks",
+      "name": "Anamorphic Light Leaks",
+      "category": "texture",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/texture/halation",
+      "name": "Halation",
+      "category": "texture",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/texture/chromatic-aberration",
+      "name": "Chromatic Aberration",
+      "category": "texture",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/grade/bw-high-contrast",
+      "name": "B&W High Contrast",
+      "category": "grade",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/grade/warm-kodak",
+      "name": "Warm Kodak",
+      "category": "grade",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/grade/cool-teal",
+      "name": "Cool Teal Shadow",
+      "category": "grade",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/grade/bleach-bypass",
+      "name": "Bleach Bypass",
+      "category": "grade",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/grade/faded-matte",
+      "name": "Faded Matte",
+      "category": "grade",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/grade/golden-hour",
+      "name": "Golden Hour",
+      "category": "grade",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/framing/dynamic-letterbox",
+      "name": "Dynamic Letterbox",
+      "category": "framing",
+      "support": "export",
+      "status": "FULLY SUPPORTED"
+    },
+    {
+      "id": "fx/framing/end-card-freeze",
+      "name": "End-Card Freeze",
+      "category": "framing",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/framing/safe-zone-guides",
+      "name": "Safe-Zone Guides",
+      "category": "framing",
+      "support": "preview-only",
+      "status": "PARTIALLY SUPPORTED"
+    },
+    {
+      "id": "fx/sync/beat-sync-cuts",
+      "name": "Beat-Synced Auto-Cuts",
+      "category": "sync",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    },
+    {
+      "id": "fx/sync/audio-tail-fade",
+      "name": "Audio Tail Fade",
+      "category": "sync",
+      "support": "unsupported",
+      "status": "UNSUPPORTED"
+    }
+  ]
+}

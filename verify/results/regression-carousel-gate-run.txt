@@ -1,0 +1,8 @@
+PASS  starts not approved
+PASS  approve unlocks ZIP
+PASS  Clear All resets carousel approval
+PASS  Clear All keeps ZIP locked
+PASS  no JS page errors
+
+5/5 checks passed
+EXIT 0

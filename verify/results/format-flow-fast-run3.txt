@@ -1,0 +1,32 @@
+PASS  framing: zoom 1.30× shown for 9:16  [FRAMING · 9:16
+Zoom
+1.30×
+Pan X
+0%
+Pan Y
+0%
+Reset framing
+Framing applies to thi]
+PASS  framing: preview image gets scale(1.3) for 9:16
+PASS  framing: 4:5 keeps its own framing (1.00×)  [FRAMING · 4:5
+Zoom
+1.00×
+Pan X
+0%
+Pan Y
+0%
+Reset framing
+Framing applies to this]
+PASS  framing: 4:5 preview is not zoomed by 9:16 framing
+PASS  approval: 4:5 not approved yet  [Not approved. Rendering is locked until you approve.]
+PASS  approval: 9:16 approved (with its framing)  [Approved. Rendering is unlocked for this exact creative.]
+PASS  approval: 4:5 framing change leaves 9:16 approved  [Approved. Rendering is unlocked for this exact creative.]
+PASS  batch: blocked while 4:5 is selected but not approved  [Render 2 formats]
+PASS  approval: 4:5 approved  [Approved. Rendering is unlocked for this exact creative.]
+PASS  approval: 1:1 approved  [Approved. Rendering is unlocked for this exact creative.]
+PASS  batch: all three selected and approved, button enabled  [Render 3 formats]
+PASS  batch: a copy edit blocks the batch again  [Render 3 formats]
+PASS  batch: restoring the exact copy unlocks the batch again  [Render 3 formats]
+PASS  no JS page errors
+
+14/14 passed

@@ -1,0 +1,26 @@
+PASS  approval: creative approved before cover work
+PASS  cover: tab opens with no video yet
+PASS  cover: "Use last render" disabled before any render
+PASS  cover: MP4 loads and reports a duration  [duration=5]
+PASS  crop: 3:4 overlay inside 9:16 (height 75%, top 12.5%)  [{"top":"12.5%","height":"75%","width":"100%"}]
+PASS  crop: dashed safe boundary is drawn
+PASS  scrub: timecode follows the slider  [2.00 s / 5.00 s]
+PASS  preview: cover is 1080×1440 (3:4)  [{"w":1080,"h":1440}]
+PASS  preview: status says the frame was set at 2.00 s
+PASS  export: file is a PNG  [kirkyboy-cover-3x4-2_00s.png]
+PASS  export: PNG is 1080×1440  [{"sig":true,"w":1080,"h":1440}]
+PASS  replace: status confirms the new frame and approval unchanged
+PASS  replace: cover-stage still says approved
+PASS  replace: creative stays approved after replacing the cover
+PASS  replace: no export/render request was sent  [posts=0]
+PASS  persist: cover restored after restart and reopen  [{"w":1080,"h":1440}]
+PASS  persist: restored cover is the replaced frame (3.60 s)  [COVER (INSTAGRAM 3:4 GRID)
+1080×1440 PNG · frame at 3.60 s · dashed line = crop-safe area (6% inset)
+Export cover (.png)
+Remove cover
+The cover is saved with th]
+PASS  persist: reopened project needs a new approval (approval is not saved)
+PASS  persist: reopened cover exports as 1080×1440 PNG  [{"sig":true,"w":1080,"h":1440}]
+PASS  no JS page errors
+
+20/20 passed
