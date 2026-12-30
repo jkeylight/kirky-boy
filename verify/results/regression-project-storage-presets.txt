@@ -1,0 +1,19 @@
+PASS  save writes files as assets  [0 -> 11]
+PASS  second project adds its own asset copies  [11 -> 22]
+PASS  two projects listed  [rows=2]
+PASS  delete asks for confirmation first (still listed)
+PASS  confirmed delete removes the project
+PASS  delete clears the files only that project used  [assets=11 want 11]
+PASS  project list survives a page reload
+PASS  reopen after reload restores the saved brand name
+PASS  header shows the opened project
+PASS  missing file: open reports it  [ct open. Save to create one.
+A saved file is missing from storage. Re-upload it and save again.
+Storage A
+Acme Brand · 9:16 · pinned-logo-hook · 9 image(s) · up]
+PASS  missing file: session is not replaced
+PASS  invalid records are not listed (only the valid project)  [rows=1]
+PASS  invalid records remain in storage  [records=3]
+PASS  no JS page errors
+
+14/14 checks passed

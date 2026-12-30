@@ -1,0 +1,15 @@
+PASS  finished only: 55 stored before prune  [55]
+PASS  finished only: prune drops 5  [5]
+PASS  finished only: 50 remain  [50]
+PASS  finished only: newest record kept (limit-054)  [limit-054]
+PASS  finished only: oldest kept is limit-005 (0–4 dropped)  [limit-005]
+PASS  finished only: a second prune drops nothing  [0]
+PASS  mixed: 55 stored before prune  [55]
+PASS  mixed: prune drops 5 finished  [5]
+PASS  mixed: 50 remain  [50]
+PASS  mixed: the 3 rendering records are kept even though they are the oldest  [limit-002,limit-001,limit-000]
+PASS  mixed: 47 finished kept (50 − 3 rendering)  [47]
+PASS  panel after reload lists 50 rows  [50]
+PASS  no JS page errors
+
+13/13 checks passed

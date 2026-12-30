@@ -1,0 +1,11 @@
+counts: 55 50 27
+duplicates at seed: 0
+same-id skipped: 1 | Duplicate template id "style/fast-hook/pinned-logo" — registry refused
+same-content skipped: 1 | Template "style/fast-hook/pinned-logo-copy" is byte-identical to exist
+reimport added: 0 | skipped: 132
+invalid pack rejected: InvalidPackError
+audit problems: 0
+hash vector {a:1,b:[2]}: 85e105992f57e730 MATCH
+packId: tm-55853082f09b | packHash present: true
+partial (style-only) export accepted with its own hash: true
+tampered pack rejected: InvalidPackError

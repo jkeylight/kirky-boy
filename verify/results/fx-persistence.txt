@@ -1,0 +1,20 @@
+PASS  launch 1: starts with no installed FX
+PASS  install: 27 FX stored in localStorage  [27]
+PASS  install: 55 imported style templates stored
+PASS  install: 50 imported typography templates stored
+PASS  install: header shows 27 FX installed  [27]
+PASS  picker: typography presets select is shown
+PASS  picker: built-in typography (Fade Rise) is listed  [2]
+PASS  tampered pack: installed FX unchanged after rejection
+PASS  tampered pack: the app shows the packHash error
+PASS  reinstall: still 27 FX (no duplicates)  [27]
+PASS  reinstall: still 55 style templates (no duplicates)
+PASS  toggle: active FX id saved  [["fx/camera/speed-ramp"]]
+PASS  toggle: header reads 1 on  [Speed Ramp]
+PASS  restart: 27 FX still installed
+PASS  restart: the FX that was on is still on
+PASS  restart: checked FX count is 1
+PASS  restart: installed styles survive (55)
+PASS  missing FX: page still renders with 1 FX on
+
+18 passed, 0 failed

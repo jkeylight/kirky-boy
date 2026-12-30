@@ -1,0 +1,32 @@
+PASS  scrape opens the review stage
+PASS  scraped images appear as thumbnails  [thumbs=3]
+PASS  header shows "Review & approve" before approval  [Review & approve]
+PASS  header button does not POST /api/export before approval  [posts=0]
+PASS  status line explains approval is needed
+PASS  Render MP4 is disabled before approval
+PASS  quality check list is rendered  [Image 3 (823×455) is upscaled 4.2× for 9:16; it may look soft.]
+PASS  move down swaps the first two images
+PASS  remove drops one image  [count=2]
+PASS  restore scraped set brings all images back
+PASS  empty brand name -> missing-text warning  [Brand name is switched on but empty.
+Image 3 (823×455) is upscaled 4.2× for 9:16; it may look soft.]
+PASS  warnings show an acknowledgement checkbox  [checkboxes=1]
+PASS  unbreakable 60-char headline -> text-cutoff error  ["WWWWWWWWWWWWWWWWWWWWWWWWWWWW…" runs past the frame edge and will be cut off.
+Image 3 (823×455) is upscaled 4.2× for 9:16; it may look soft.]
+PASS  no errors left before approval  [0 errors
+1 warning
+0 notes]
+PASS  Approve creative is enabled once warnings are acknowledged
+PASS  approval shows approved state  [Approved. Rendering is unlocked for this exact creative.]
+PASS  header switches to "Export .mp4" after approval  [Export .mp4]
+PASS  Render MP4 is enabled after approval
+PASS  editing copy revokes approval
+PASS  restoring the exact approved copy restores approval
+PASS  Revoke approval locks rendering again
+PASS  re-approved
+PASS  changing fps/duration in studio revokes approval  [Review & approve]
+PASS  approved render POSTs once and downloads an MP4  [/tmp/kb/review-flow/kirkyboy-9x16.mp4 1534714 bytes]
+FAIL  MP4 probe with ffprobe  [Error: spawnSync ffprobe ENOENT]
+PASS  no JS page errors during the flow
+
+25/26 checks passed

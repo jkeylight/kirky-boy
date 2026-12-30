@@ -1,0 +1,7 @@
+Carousel layouts with a real panorama (verify/carousel-layout-panorama.mjs, 5 s, 30 fps, 1:1, base job 1798609229867-fr4skh)
+panorama: public/brand/panorama.jpg, 6480x1350 (6 slides of 1080x1350)
+Frame at 2.0 s, mean abs luma difference between layouts:
+  carousel-panorama vs continuity/seam-cut/slow-pan/edge-match: 0.00 (all five identical)
+Pan check, carousel-panorama: mean luma 70.15 at 0.2 s, 60.93 at 4.6 s, abs diff 38.96 (the strip moves).
+Without a panorama (verify/results/gaps-analysis.json): all five carousel layouts are blank black, identical to each other.
+Finding: scene code (src/scene/KirkyScene.tsx ~253-268) draws every carousel* layout with one branch. Layout id changes nothing for carousels. Duplicates, not fixed in this pass.

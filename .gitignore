@@ -1,0 +1,13 @@
+# dependencies and build output
+node_modules/
+dist/
+.remotion/
+# rendered files and local data (not source)
+out/
+verify/results/*.mp4
+verify/results/*.png
+public/scraped/
+# local working copies and archives
+backups/
+*.zip
+.DS_Store

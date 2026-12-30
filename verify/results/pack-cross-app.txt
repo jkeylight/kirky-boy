@@ -1,0 +1,10 @@
+PASS  Kirkyboy accepts Template Maker full export  [packId=tm-ff48b5d80fe2]
+PASS  Kirkyboy accepts Template Maker styleOnly export  [packId=tm-ff48b5d80fe2]
+PASS  Kirkyboy accepts Template Maker typoOnly export  [packId=tm-ff48b5d80fe2]
+PASS  full export counts: 55 style, 50 typography, 27 FX
+PASS  packId is identical across exports of one library
+PASS  Kirkyboy rejects an edited Template Maker pack  [Pack "packHash" does not match the pack contents (file edited or damaged).]
+PASS  vector {a:1,b:[2]} hashes to 85e105992f57e730 in Kirkyboy
+PASS  Template Maker hash matches the vector
+
+8 passed, 0 failed

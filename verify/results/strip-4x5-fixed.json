@@ -1,0 +1,12 @@
+{
+  "name": "fixed",
+  "status": 200,
+  "jobId": "1798624577251-4ajf5r",
+  "framing": {
+    "zoom": 1,
+    "x": 5,
+    "y": 0
+  },
+  "file": "verify/results/strip-4x5-fixed.mp4",
+  "frame": "/tmp/kb/strip-fixed-2s.png"
+}

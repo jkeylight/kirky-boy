@@ -1,0 +1,24 @@
+PASS  ANIM_KIND has 74 names (29 original + 45 added)  [count=74]
+PASS  every ANIM_STATUS key is an ANIM_KIND name
+PASS  every name gives finite opacity in [0,1] and GPU-only transforms  [all 74]
+PASS  every FULL name actually moves over time  [none flat]
+PASS  PARTIAL/UNSUPPORTED names play their nearest motion (no dead names)  [none flat]
+PASS  unknown animation falls back to fade
+PASS  'none' is static
+PASS  neon glow uses currentColor
+PASS  no options = same output as the original call
+PASS  easing unknown string = original ease-out
+PASS  durationMs 2000 runs the clock at half speed
+PASS  durationMs 500 runs the clock at double speed
+PASS  durationMs absent or 0 = native speed
+PASS  easing linear: midpoint 0.5
+PASS  easing steps(4): 0.49 → 0.25
+PASS  easing cubic-bezier(0,0,1,1) is linear
+PASS  easing ease-in-out: midpoint 0.5
+PASS  easing ease-in is slower at the start than ease-out
+PASS  easing cubic-bezier(0.22,1,0.36,1) ends at 1
+PASS  a preset easing changes a one-shot entrance
+PASS  invalid cubic-bezier falls back to ease-out
+motion status over 74 names: FULL 43, PARTIAL 16, UNSUPPORTED 15
+
+21 passed, 0 failed

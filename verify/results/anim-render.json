@@ -1,0 +1,29 @@
+[
+  {
+    "animation": "compress",
+    "status": 200,
+    "seconds": 56,
+    "jobId": "1798612772587-l13kvk",
+    "file": "verify/results/anim-compress-5s-30fps-1x1.mp4",
+    "bytes": 801828,
+    "error": null
+  },
+  {
+    "animation": "neon",
+    "status": 200,
+    "seconds": 70,
+    "jobId": "1798612828708-jfg3fj",
+    "file": "verify/results/anim-neon-5s-30fps-1x1.mp4",
+    "bytes": 807183,
+    "error": null
+  },
+  {
+    "animation": "shake",
+    "status": 200,
+    "seconds": 24,
+    "jobId": "1798612898590-6gp0kq",
+    "file": "verify/results/anim-shake-5s-30fps-1x1.mp4",
+    "bytes": 788764,
+    "error": null
+  }
+]

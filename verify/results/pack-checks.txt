@@ -1,0 +1,36 @@
+PASS  valid pack is accepted
+PASS  invalid JSON is rejected
+PASS  wrong kind is rejected
+PASS  wrong version is rejected
+PASS  missing style array is rejected
+PASS  style item without id is rejected
+PASS  style item without name is rejected
+PASS  style item that is not an object is rejected
+PASS  typography item without id is rejected
+PASS  Template Maker checks item id and name (reference)
+PASS  same id is skipped, existing kept  [added=0]
+PASS  same content with new id is skipped  [added=0]
+PASS  same content with new id is skipped by the default content key too  [added=0]
+PASS  reimport adds nothing the second time  [second added=0]
+PASS  hash is stable for equal content
+PASS  hash changes when content changes
+PASS  hash is 16 lowercase hex characters
+PASS  hash test vector hashContent({a:1,b:[2]}) is 85e105992f57e730  [85e105992f57e730]
+PASS  undefined keys do not change the hash
+PASS  valid packId is accepted
+PASS  packId with uppercase is rejected
+PASS  packId that is not a string is rejected
+PASS  packHash that matches the contents is accepted
+PASS  packHash that does not match is rejected
+PASS  packHash edited after export is rejected
+PASS  malformed packHash is rejected
+PASS  packs without packHash are still accepted (v1)
+PASS  imported typography with a built-in id is skipped  [added=0]
+PASS  imported typography with a new id is added after the built-ins
+PASS  built-in typography list has 6 entries  [count=6]
+PASS  imported style with a built-in id is skipped  [added=0]
+PASS  FX with a non-fx id is rejected
+PASS  FX entry without a category is rejected
+PASS  valid FX entry is accepted
+
+34 passed, 0 failed

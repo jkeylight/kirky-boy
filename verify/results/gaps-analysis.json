@@ -1,0 +1,383 @@
+{
+  "probe": {
+    "30s-9x16-30fps": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1920,
+      "fps": "30/1",
+      "frames": 900,
+      "duration": 30.0,
+      "audio_streams": 0
+    },
+    "7s-60fps-4x5": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1350,
+      "fps": "60/1",
+      "frames": 420,
+      "duration": 7.0,
+      "audio_streams": 0
+    },
+    "7s-60fps-1x1": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "60/1",
+      "frames": 420,
+      "duration": 7.0,
+      "audio_streams": 0
+    },
+    "7s-60fps-3x4": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1440,
+      "fps": "60/1",
+      "frames": 420,
+      "duration": 7.0,
+      "audio_streams": 0
+    },
+    "7s-60fps-16x9": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1920,
+      "height": 1080,
+      "fps": "60/1",
+      "frames": 420,
+      "duration": 7.0,
+      "audio_streams": 0
+    },
+    "7s-60fps-21x9": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 2520,
+      "height": 1080,
+      "fps": "60/1",
+      "frames": 420,
+      "duration": 7.0,
+      "audio_streams": 0
+    },
+    "layout-pinned-logo": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-flash-cut": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-editorial-kenburns": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-magazine-cover": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-kinetic-punch": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-split-screen": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-minimal-dark": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-minimal-light": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-grid-flash": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-triptych": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-reel-story-cta": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-film-grain": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-carousel-panorama": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-carousel-continuity": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-carousel-seam-cut": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-carousel-slow-pan": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    },
+    "layout-carousel-edge-match": {
+      "codec": "h264",
+      "pix_fmt": "yuv420p",
+      "width": 1080,
+      "height": 1080,
+      "fps": "30/1",
+      "frames": 150,
+      "duration": 5.0,
+      "audio_streams": 0
+    }
+  },
+  "layouts": {
+    "layout-pinned-logo": {
+      "mean_luma": 31.74,
+      "std": 16.97,
+      "blank": false
+    },
+    "layout-flash-cut": {
+      "mean_luma": 100.74,
+      "std": 38.79,
+      "blank": false
+    },
+    "layout-editorial-kenburns": {
+      "mean_luma": 77.86,
+      "std": 37.9,
+      "blank": false
+    },
+    "layout-magazine-cover": {
+      "mean_luma": 80.4,
+      "std": 46.45,
+      "blank": false
+    },
+    "layout-kinetic-punch": {
+      "mean_luma": 81.76,
+      "std": 43.76,
+      "blank": false
+    },
+    "layout-split-screen": {
+      "mean_luma": 79.61,
+      "std": 39.7,
+      "blank": false
+    },
+    "layout-minimal-dark": {
+      "mean_luma": 33.76,
+      "std": 22.02,
+      "blank": false
+    },
+    "layout-minimal-light": {
+      "mean_luma": 202.57,
+      "std": 24.99,
+      "blank": false
+    },
+    "layout-grid-flash": {
+      "mean_luma": 58.13,
+      "std": 37.67,
+      "blank": false
+    },
+    "layout-triptych": {
+      "mean_luma": 66.13,
+      "std": 38.03,
+      "blank": false
+    },
+    "layout-reel-story-cta": {
+      "mean_luma": 79.42,
+      "std": 45.55,
+      "blank": false
+    },
+    "layout-film-grain": {
+      "mean_luma": 60.52,
+      "std": 48.1,
+      "blank": false
+    },
+    "layout-carousel-panorama": {
+      "mean_luma": 2.03,
+      "std": 18.99,
+      "blank": false
+    },
+    "layout-carousel-continuity": {
+      "mean_luma": 2.03,
+      "std": 18.99,
+      "blank": false
+    },
+    "layout-carousel-seam-cut": {
+      "mean_luma": 2.03,
+      "std": 18.99,
+      "blank": false
+    },
+    "layout-carousel-slow-pan": {
+      "mean_luma": 2.03,
+      "std": 18.99,
+      "blank": false
+    },
+    "layout-carousel-edge-match": {
+      "mean_luma": 2.03,
+      "std": 18.99,
+      "blank": false
+    }
+  },
+  "ticker": {
+    "band_rows": [
+      950,
+      1080
+    ],
+    "best_shift_px": -189,
+    "best_residual": 15.583,
+    "band_change_no_shift": 33.26,
+    "upper_area_change_1s_4s": 53.936
+  },
+  "layout_identical_pairs": [
+    [
+      "layout-carousel-panorama",
+      "layout-carousel-continuity",
+      0.0
+    ],
+    [
+      "layout-carousel-panorama",
+      "layout-carousel-seam-cut",
+      0.0
+    ],
+    [
+      "layout-carousel-panorama",
+      "layout-carousel-slow-pan",
+      0.0
+    ],
+    [
+      "layout-carousel-panorama",
+      "layout-carousel-edge-match",
+      0.0
+    ],
+    [
+      "layout-carousel-continuity",
+      "layout-carousel-seam-cut",
+      0.0
+    ],
+    [
+      "layout-carousel-continuity",
+      "layout-carousel-slow-pan",
+      0.0
+    ],
+    [
+      "layout-carousel-continuity",
+      "layout-carousel-edge-match",
+      0.0
+    ],
+    [
+      "layout-carousel-seam-cut",
+      "layout-carousel-slow-pan",
+      0.0
+    ],
+    [
+      "layout-carousel-seam-cut",
+      "layout-carousel-edge-match",
+      0.0
+    ],
+    [
+      "layout-carousel-slow-pan",
+      "layout-carousel-edge-match",
+      0.0
+    ]
+  ]
+}

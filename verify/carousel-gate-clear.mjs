@@ -1,0 +1,28 @@
+// Carousel approval: approve, then Clear All must reset approval. Needs dev server :5173.
+import { chromium } from '/home/user/my-hook/node_modules/playwright-core/index.mjs';
+const BIN = '/home/user/my-hook/node_modules/.remotion/chrome-headless-shell/158.0.8127.2-remotion-v3/linux64/chrome-headless-shell-linux64/chrome-headless-shell';
+const browser = await chromium.launch({ executablePath: BIN, args: ['--no-sandbox', '--disable-gpu'] });
+const page = await browser.newPage({ viewport: { width: 1568, height: 872 } });
+const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+page.on('dialog', (d) => d.accept());
+await page.goto('http://localhost:5173/', { waitUntil: 'networkidle', timeout: 60000 });
+await page.locator('.mode-tab', { hasText: 'Panorama Carousel' }).click();
+await page.waitForTimeout(500);
+const rows = [];
+const check = (n, c, d = '') => { rows.push(!!c); console.log(`${c ? 'PASS' : 'FAIL'}  ${n}${d ? `  [${d}]` : ''}`); };
+const approveBtn = () => page.getByRole('button', { name: 'Approve carousel', exact: true });
+check('starts not approved', (await approveBtn().count()) === 1);
+await approveBtn().click();
+await page.waitForTimeout(200);
+check('approve unlocks ZIP', !(await page.getByRole('button', { name: /Download .* slide/ }).isDisabled()));
+await page.getByRole('button', { name: 'Clear All', exact: true }).click();
+await page.waitForTimeout(600);
+await page.locator('.mode-tab', { hasText: 'Panorama Carousel' }).click();
+await page.waitForTimeout(400);
+check('Clear All resets carousel approval', (await approveBtn().count()) === 1);
+check('Clear All keeps ZIP locked', await page.getByRole('button', { name: /Download .* slide/ }).isDisabled());
+check('no JS page errors', errs.length === 0, errs.join(' | '));
+await browser.close();
+const pass = rows.filter(Boolean).length;
+console.log(`\n${pass}/${rows.length} checks passed`);
+process.exit(pass === rows.length ? 0 : 1);

@@ -1,0 +1,12 @@
+{
+  "name": "current",
+  "status": 200,
+  "jobId": "1798624433761-zy0y9s",
+  "framing": {
+    "zoom": 1,
+    "x": 5,
+    "y": 0
+  },
+  "file": "verify/results/strip-4x5-current.mp4",
+  "frame": "/tmp/kb/strip-current-2s.png"
+}

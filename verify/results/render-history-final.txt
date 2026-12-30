@@ -1,0 +1,27 @@
+PASS  server: malformed job id is rejected (400)  [400]
+PASS  server: unknown job is 404  [404]
+PASS  server: job recorded before status files is found by its output name  [{"jobId":"1798612772587-l13kvk","state":"done","outputFile":"out/kirkyboy-1x1-1798612772587-l13kvk.mp4","note":"Recorded before job status files existed; the file was found by name."}]
+PASS  server: finished job file downloads (video/mp4)  [200]
+PASS  server: path traversal in job id is refused  [400]
+PASS  server: a request without template creates no job  [400/404]
+PASS  setup: 1:1 approved
+PASS  failed render: recorded as failed with the error  [Injected failure for the Phase 7 check (HTTP layer, not a Remotion error).]
+PASS  failed render: keeps its request for retry
+PASS  failed render: has an input hash (64 hex chars)
+PASS  failed render: project name and format are recorded  [Phase 7 Project 1:1 5/30]
+PASS  history: failed row shows Failed and Retry
+PASS  retry: finished as done with its file on the server  [done out/kirkyboy-1x1-1798614467873-ewkwdn.mp4 attempt 2]
+PASS  retry: no scrape was made  [1 -> 1]
+PASS  retry: re-sent the same request (all fields except job id)
+PASS  retry: the failed record stays failed (history is not overwritten)
+PASS  download again: file name and size match the record  [kirkyboy-1x1.mp4 797213 vs 797213]
+PASS  reload: history is kept  [2 -> 2]
+PASS  reload: failed record still offers Retry
+PASS  retry after reload: refused when the project differs  [The project has changed since this render, so it cannot be retried as it was. Start a new render from the current project.]
+PASS  reopen: header shows the saved project name  [Phase 7 Project]
+PASS  retry after reopen: same render inputs as the failed render, so it finishes
+PASS  reload during render: record kept as rendering  [rendering]
+PASS  reload during render: server finishes it and history shows done with the file  [done out/kirkyboy-1x1-1798614599074-8xv7dc.mp4]
+PASS  no JS page errors
+
+25/25 checks passed

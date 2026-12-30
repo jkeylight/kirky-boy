@@ -1,0 +1,12 @@
+{
+  "name": "nopan",
+  "status": 200,
+  "jobId": "1798624491105-pgrg6j",
+  "framing": {
+    "zoom": 1,
+    "x": 0,
+    "y": 0
+  },
+  "file": "verify/results/strip-4x5-nopan.mp4",
+  "frame": "/tmp/kb/strip-nopan-2s.png"
+}

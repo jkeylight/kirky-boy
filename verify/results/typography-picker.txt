@@ -1,0 +1,16 @@
+PASS  LAYOUT_ALIAS has 34 entries  [count=34]
+PASS  every alias target is a drawn layout
+PASS  every undrawn layout from the matrix maps to a drawn layout
+PASS  drawn layouts are unchanged
+PASS  unknown layout falls back to editorial-kenburns
+PASS  split-h resolves to split-screen
+PASS  picker: one presets select is shown
+PASS  picker: built-in presets listed (Fade Rise, Punch)
+PASS  picker: imported presets listed with (imported)  [50]
+PASS  picker: motion labels present (partial and not drawn)
+PASS  preview: scene root found  [layout=pinned-logo leaves=2]
+PASS  preset: headline style changes (case, tracking or line height)  [International runway, ar]
+PASS  preset: the matching motion pill (Punch) is active  [cat-pill active]
+PASS  pill click: the same headline text is back to its earlier style  [[{"k":"PARIS FW27","before":["uppercase","normal"],"after":["uppercase","normal"]},{"k":"International runway","before":["none","52.78px"],"after":["none","52.78px"]}]]
+
+14 passed, 0 failed

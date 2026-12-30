@@ -1,0 +1,11 @@
+Carousel layouts after the motion change (5 s, 30 fps, 1:1, panorama public/brand/panorama.jpg, sampled at 10 fps, 52 frames each)
+carousel-panorama vs carousel-continuity: mean abs diff 32.84, identical frames 1/52
+carousel-panorama vs carousel-seam-cut: mean abs diff 27.56, identical frames 1/52
+carousel-panorama vs carousel-slow-pan: mean abs diff 28.34, identical frames 1/52
+carousel-panorama vs carousel-edge-match: mean abs diff 27.12, identical frames 1/52
+carousel-continuity vs carousel-seam-cut: mean abs diff 24.40, identical frames 4/52
+carousel-continuity vs carousel-slow-pan: mean abs diff 26.58, identical frames 3/52
+carousel-continuity vs carousel-edge-match: mean abs diff 24.26, identical frames 4/52
+carousel-seam-cut vs carousel-slow-pan: mean abs diff 21.09, identical frames 14/52
+carousel-seam-cut vs carousel-edge-match: mean abs diff 5.43, identical frames 39/52
+carousel-slow-pan vs carousel-edge-match: mean abs diff 16.41, identical frames 14/52

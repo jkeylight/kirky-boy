@@ -1,0 +1,14 @@
+[
+  {
+    "animation": "none",
+    "status": 200,
+    "jobId": "1798625220443-ncgqc2",
+    "file": "verify/results/neon-endcard-none-5s-30fps-1x1.mp4"
+  },
+  {
+    "animation": "neon",
+    "status": 200,
+    "jobId": "1798625258844-yenmrl",
+    "file": "verify/results/neon-endcard-neon-5s-30fps-1x1.mp4"
+  }
+]

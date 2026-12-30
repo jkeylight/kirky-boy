@@ -1,0 +1,9 @@
+PASS  the reported 28-char cut now ends on a whole word  [got "EMPATHY IS A FULL-SERVICE"]
+PASS  short line is unchanged  [got "We design for how it feels"]
+PASS  exactly max length is kept  [got "xxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+PASS  one long word is kept whole, not cut  [got "SUPERCALIFRAGILISTICEXPIALIDOCIOUS"]
+PASS  extra spaces are collapsed  [got "A B"]
+PASS  empty input gives empty string  [got ""]
+PASS  result never exceeds max unless one word is longer  [got "true"]
+
+7 passed, 0 failed
