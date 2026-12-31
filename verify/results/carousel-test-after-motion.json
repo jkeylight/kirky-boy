@@ -1,0 +1,264 @@
+{
+  "default": {
+    "slides": 6,
+    "timecode": "Slide 1 / 6",
+    "canvasW": 1080,
+    "canvasH": 1350,
+    "boxW": 480,
+    "boxH": 600,
+    "boxRatio": 0.8,
+    "intrinsicRatio": 0.8,
+    "thumbs": [
+      {
+        "w": 132,
+        "h": 165,
+        "ratio": 0.8
+      },
+      {
+        "w": 132,
+        "h": 165,
+        "ratio": 0.8
+      },
+      {
+        "w": 132,
+        "h": 165,
+        "ratio": 0.8
+      }
+    ]
+  },
+  "afterPanoUpload": {
+    "slides": 6,
+    "canvasW": 1080,
+    "canvasH": 1350,
+    "boxW": 480,
+    "boxH": 600,
+    "boxRatio": 0.8,
+    "intrinsicRatio": 0.8,
+    "thumbs": [
+      {
+        "w": 132,
+        "h": 165,
+        "ratio": 0.8
+      },
+      {
+        "w": 132,
+        "h": 165,
+        "ratio": 0.8
+      },
+      {
+        "w": 132,
+        "h": 165,
+        "ratio": 0.8
+      }
+    ]
+  },
+  "multiUpload": {
+    "slides": 5,
+    "status": [
+      "5 image(s) loaded. Each image becomes one separate post, in filename order (max 10).",
+      "Feed 4:5 (1080×1350)",
+      "One unbroken photo across all slides. No text, only the swipe and the CTA on the last slide."
+    ]
+  },
+  "folderUpload": {
+    "slides": 2,
+    "hint": "Feed 4:5 (1080×1350)"
+  },
+  "noStretch": {
+    "4:5": {
+      "canvas": [
+        1080,
+        1350
+      ],
+      "outlineW": 0,
+      "outlineH": 0,
+      "outlineRatio": null,
+      "boxRatio": 0.8,
+      "fitsViewport": true,
+      "expectedRatio": 0.8,
+      "thumbRatioOk": true
+    },
+    "1:1": {
+      "canvas": [
+        1080,
+        1080
+      ],
+      "outlineW": 0,
+      "outlineH": 0,
+      "outlineRatio": null,
+      "boxRatio": 1,
+      "fitsViewport": true,
+      "expectedRatio": 1,
+      "thumbRatioOk": true
+    },
+    "3:4": {
+      "canvas": [
+        1080,
+        1440
+      ],
+      "outlineW": 0,
+      "outlineH": 0,
+      "outlineRatio": null,
+      "boxRatio": 0.75,
+      "fitsViewport": true,
+      "expectedRatio": 0.75,
+      "thumbRatioOk": true
+    },
+    "9:16": {
+      "canvas": [
+        1080,
+        1920
+      ],
+      "outlineW": 0,
+      "outlineH": 0,
+      "outlineRatio": null,
+      "boxRatio": 0.5633,
+      "fitsViewport": true,
+      "expectedRatio": 0.5625,
+      "thumbRatioOk": true
+    },
+    "1.91:1": {
+      "canvas": [
+        1080,
+        566
+      ],
+      "outlineW": 0,
+      "outlineH": 0,
+      "outlineRatio": null,
+      "boxRatio": 1.9104,
+      "fitsViewport": true,
+      "expectedRatio": 1.91,
+      "thumbRatioOk": true
+    }
+  },
+  "exports": {
+    "4:5": {
+      "file": "kirkyboy-carousel-4x5-5.zip",
+      "files": 5,
+      "sizes": [
+        "1080x1350"
+      ]
+    },
+    "1:1": {
+      "file": "kirkyboy-carousel-1x1-5.zip",
+      "files": 5,
+      "sizes": [
+        "1080x1080"
+      ]
+    },
+    "3:4": {
+      "file": "kirkyboy-carousel-3x4-5.zip",
+      "files": 5,
+      "sizes": [
+        "1080x1440"
+      ]
+    },
+    "9:16": {
+      "file": "kirkyboy-carousel-9x16-5.zip",
+      "files": 5,
+      "sizes": [
+        "1080x1920"
+      ]
+    },
+    "1.91:1": {
+      "file": "kirkyboy-carousel-1.91x1-5.zip",
+      "files": 5,
+      "sizes": [
+        "1080x566"
+      ]
+    }
+  },
+  "gate": [
+    {
+      "format": "4:5",
+      "lockedAfterChange": true,
+      "swipeLocked": true,
+      "unlockedAfterApproval": true
+    },
+    {
+      "format": "1:1",
+      "lockedAfterChange": true,
+      "swipeLocked": true,
+      "unlockedAfterApproval": true
+    },
+    {
+      "format": "3:4",
+      "lockedAfterChange": true,
+      "swipeLocked": true,
+      "unlockedAfterApproval": true
+    },
+    {
+      "format": "9:16",
+      "lockedAfterChange": true,
+      "swipeLocked": true,
+      "unlockedAfterApproval": true
+    },
+    {
+      "format": "1.91:1",
+      "lockedAfterChange": true,
+      "swipeLocked": true,
+      "unlockedAfterApproval": true
+    }
+  ],
+  "clearAll": {
+    "slides": 0,
+    "emptyStateShown": 1,
+    "format": "none",
+    "activeFormat": [
+      "Continuous panorama",
+      "6",
+      "4:5"
+    ],
+    "activeTemplate": [
+      "Continuous Panorama"
+    ],
+    "panoramaSrc": "input present"
+  },
+  "templates": [
+    {
+      "name": "Continuous Panorama",
+      "rendered": true
+    },
+    {
+      "name": "Cover Title",
+      "rendered": true
+    },
+    {
+      "name": "Editorial Magazine",
+      "rendered": true
+    },
+    {
+      "name": "Numbered Steps",
+      "rendered": true
+    },
+    {
+      "name": "Lower Third Bar",
+      "rendered": true
+    },
+    {
+      "name": "Film Frame",
+      "rendered": true
+    },
+    {
+      "name": "Minimal Light",
+      "rendered": true
+    },
+    {
+      "name": "Bold Kinetic",
+      "rendered": true
+    },
+    {
+      "name": "Index Grid",
+      "rendered": true
+    },
+    {
+      "name": "Brand Outro",
+      "rendered": true
+    }
+  ],
+  "studio": {
+    "header": "17 Style Templates · Pinned-Logo Hook",
+    "canvas": 1
+  },
+  "jsErrors": []
+}

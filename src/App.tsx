@@ -1113,6 +1113,8 @@ export function App() {
   };
 
   const handleClearAll = () => {
+    // Empty the hidden file inputs too, so the same file can be picked again after Clear All.
+    document.querySelectorAll<HTMLInputElement>('input[type=file]').forEach((el) => { el.value = ''; });
     setUrl('');
     setActiveSite('');
     setBrandName('');

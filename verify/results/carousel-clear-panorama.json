@@ -1,0 +1,17 @@
+{
+  "before": {
+    "panoFiles": 1,
+    "blobImgs": 0,
+    "slides": 6,
+    "emptyState": 0
+  },
+  "after": {
+    "panoFiles": 0,
+    "blobImgs": 0,
+    "slides": 0,
+    "emptyState": 1
+  },
+  "panoramaLoadedBefore": true,
+  "panoramaClearedAfter": true,
+  "jsErrors": []
+}

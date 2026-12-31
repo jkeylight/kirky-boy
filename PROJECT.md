@@ -213,7 +213,7 @@ Not covered by this check: 30 s clips, and presets other than 9:16 at 7 s / 60 f
 - The "BE" seen in the earlier 9:16 test stills is the pinned-logo asset in the test payload (`logoUrl`, a two-letter wordmark PNG, 385×219). It is not a headline cut or a render bug.
 - Scripts: `verify/shot-halo.mjs` (preview on/off capture and active-state readout).
 
-**Not yet verified:** full 7 s @ 60 fps export; presets other than 9:16 (only the still and 5 s MP4 were checked); carousel layouts in export; every typography animation; each of the 17 built-in layouts individually; ticker motion; audio. **Windows export has not been run on Windows.**
+**Not yet verified:** full 7 s @ 60 fps export; presets other than 9:16 (only the still and 5 s MP4 were checked); every typography animation; each of the 17 built-in layouts individually; ticker motion; audio. **Windows export has not been run on Windows.**
 
 ---
 
@@ -610,3 +610,11 @@ Remove an item only after its fix has been tested and recorded in §9.4.
 - Audio mixing is not tested. The renders had no audio input.
 - The 7 s / 60 fps visual check for presets other than 9:16 is stream-level only.
 - Carousel motion needs a design review on a real panorama before acceptance.
+
+**Carousel regression and Clear All (2026-12-30, after the motion change)**
+- `verify/carousel-test.mjs`: 10/10 templates render, no JS errors, no stretch at all five formats, 5 ZIP exports. Results: `verify/results/carousel-test-after-motion.json`.
+- `verify/carousel-gate-clear.mjs`: 5/5. Results: `verify/results/carousel-gate-clear-after-motion.txt`.
+- `verify/format-flow.mjs`: 26/26 (about 19 min under load). Results: `verify/results/format-flow-after-carousel.txt`.
+- Clear All did not empty the hidden file inputs, so the old panorama stayed in the input. Found by the new check `verify/carousel-clear-panorama.mjs`. Fixed in `src/App.tsx` `handleClearAll` (backup `backups/phase8/App.before-clear-inputs.tsx`). After the fix the panorama is gone, and the check passes (`verify/results/carousel-clear-panorama.json`, screenshot `carousel-clear-panorama-after.png`).
+- Carousel-test previously checked only that a file input exists. Its `panoramaSrc` field is a weak check and should be read with that in mind.
+- Still open: user review of the five carousel motions (MP4s above).
