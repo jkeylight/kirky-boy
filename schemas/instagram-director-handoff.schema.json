@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Instagram Director Portable Build Handoff",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "project",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "brand_name",
+        "source_url",
+        "creative_direction"
+      ],
+      "properties": {
+        "brand_name": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "campaign_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "creative_direction": {
+          "type": "string"
+        },
+        "brand_voice": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "content_pillars": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "renderer_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "objective",
+        "canvas",
+        "frames"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "feed_image",
+            "carousel",
+            "reel",
+            "story_sequence"
+          ]
+        },
+        "source_concept_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "objective": {
+          "type": "string"
+        },
+        "caption": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cta": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "canvas": {
+          "type": "object",
+          "required": [
+            "width",
+            "height",
+            "ratio"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "ratio": {
+              "type": "string"
+            },
+            "preview_crop": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "export": {
+          "type": "object",
+          "properties": {
+            "format": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "duration_seconds": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "fps": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "filename": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "index",
+              "purpose",
+              "visual",
+              "on_screen_text"
+            ],
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "start_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "duration_seconds": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "purpose": {
+                "type": "string"
+              },
+              "visual": {
+                "type": "string"
+              },
+              "composition": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lighting": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "camera": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "on_screen_text": {
+                "type": "string"
+              },
+              "typography": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "color": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "motion": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "audio": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "generation_prompt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "negative_prompt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_claim_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "accessibility": {
+          "type": "object",
+          "properties": {
+            "alt_text": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "captions_required": {
+              "type": "boolean"
+            },
+            "subtitle_notes": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "interaction": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "sticker_type": {
+              "type": "string"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "placement": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
