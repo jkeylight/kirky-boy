@@ -55,6 +55,14 @@ const PRESET_TO_COMP = {
   '3:4': 'Kirkyboy-3x4-Cover',
   '21:9': 'Kirkyboy-21x9-Ultrawide',
 };
+const DIRECTOR_PRESET_TO_COMP = {
+  '16:9': 'Director-16x9',
+  '9:16': 'Director-9x16',
+  '4:5': 'Director-4x5',
+  '1:1': 'Director-1x1',
+  '3:4': 'Director-3x4',
+  '21:9': 'Director-21x9',
+};
 
 function decodeEntities(str = '') {
   return str
@@ -209,7 +217,7 @@ const server = http.createServer(async (req, res) => {
           return fail(400, 'Export payload must include template and copy. Nothing was rendered.');
         }
         const presetId = payload.presetId || '9:16';
-        const comp = PRESET_TO_COMP[presetId];
+        const comp = payload.directorTimeline ? DIRECTOR_PRESET_TO_COMP[presetId] : PRESET_TO_COMP[presetId];
         if (!comp) return fail(400, `Unknown preset "${presetId}".`);
         if (!fs.existsSync(path.join(REMOTION_DIR, 'remotion', 'index.ts'))) {
           return fail(400, `Remotion entry not found at ${REMOTION_DIR}/remotion/index.ts. Set REMOTION_DIR to the app folder.`);
@@ -220,7 +228,9 @@ const server = http.createServer(async (req, res) => {
         }
 
         // Each export gets its own props file and output file — no shared mutable state.
-        const durationSec = Math.min(30, Math.max(5, Number(payload.durationSec) || 7));
+        const durationSec = payload.directorTimeline
+          ? Math.min(60, Math.max(1, Number(payload.durationSec) || 7))
+          : Math.min(30, Math.max(5, Number(payload.durationSec) || 7));
         const fps = [24, 30, 60].includes(Number(payload.fps)) ? Number(payload.fps) : 60;
         // The client may send its own job id (Phase 7). It must match the format and not be in use.
         const wanted = typeof payload.jobId === 'string' && JOB_ID_RE.test(payload.jobId) ? payload.jobId : null;
