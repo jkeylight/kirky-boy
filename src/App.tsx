@@ -64,7 +64,7 @@ import {
 import { creativeFingerprint } from './lib/review';
 import { InstagramDirectorPanel } from './instagram-director/InstagramDirectorPanel';
 import type { DirectorAsset, DirectorImportPlan } from './lib/instagramDirector';
-import { DirectorTimelineScene, directorDuration } from './instagram-director/DirectorTimelineScene';
+import { DirectorTimelineScene, DirectorTimelineStrip, directorDuration } from './instagram-director/DirectorTimelineScene';
 import { fxSupport, type FxInstance } from './scene/fx';
 import {
   blobsToZipFile,
@@ -2021,6 +2021,14 @@ export function App() {
             </div>
           </div>
 
+          {directorAsset && (
+            <DirectorTimelineStrip
+              asset={directorAsset}
+              durationSec={duration}
+              progress={progress}
+              onSeek={(next) => { setPlaying(false); setProgress(next); }}
+            />
+          )}
           <div className="controls">
             <button className="play-btn" onClick={() => setPlaying((p) => !p)}>
               {playing ? '⏸' : '▶'}
