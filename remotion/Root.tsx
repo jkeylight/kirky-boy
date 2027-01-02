@@ -1,6 +1,7 @@
 import { Composition } from 'remotion';
 import { STYLE_TEMPLATES } from '../src/lib/templates';
 import { ExportScene, type ExportProps } from './ExportScene';
+import { DirectorExportScene, type DirectorExportProps } from './DirectorExportScene';
 
 /** Same composition IDs the server maps presets to (server.mjs › PRESET_TO_COMP). */
 const PRESETS = [
@@ -26,6 +27,18 @@ const DEFAULT_PROPS: ExportProps = {
   durationSec: 7,
 };
 
+const DIRECTOR_DEFAULT: DirectorExportProps = {
+  brandName: 'Kirkyboy',
+  durationSec: 7,
+  asset: {
+    id: 'director-default',
+    type: 'reel',
+    objective: 'Director timeline',
+    canvas: { width: 1080, height: 1920, ratio: '9:16' },
+    frames: [{ index: 1, purpose: 'Opening', visual: 'Storyboard preview', on_screen_text: 'YOUR STORY STARTS HERE' }],
+  },
+};
+
 export const RemotionRoot = () => (
   <>
     {PRESETS.map((p) => (
@@ -49,6 +62,24 @@ export const RemotionRoot = () => (
             durationInFrames: Math.round(durationSec * fps),
             props: { ...real, fps, durationSec } as unknown as Record<string, unknown>,
           };
+        }}
+      />
+    ))}
+    {PRESETS.map((p) => (
+      <Composition
+        key={'Director-' + p.id}
+        id={'Director-' + p.id.replace(':', 'x')}
+        component={DirectorExportScene}
+        width={p.width}
+        height={p.height}
+        fps={60}
+        durationInFrames={420}
+        defaultProps={DIRECTOR_DEFAULT as unknown as Record<string, unknown>}
+        calculateMetadata={({ props }) => {
+          const real = props as unknown as DirectorExportProps & { fps?: number };
+          const fps = real.fps === 24 || real.fps === 30 || real.fps === 60 ? real.fps : 30;
+          const durationSec = Math.min(60, Math.max(1, Number(real.durationSec) || 7));
+          return { width: p.width, height: p.height, fps, durationInFrames: Math.round(durationSec * fps) };
         }}
       />
     ))}

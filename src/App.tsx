@@ -62,6 +62,9 @@ import {
   type ProjectState,
 } from './lib/projectStore';
 import { creativeFingerprint } from './lib/review';
+import { InstagramDirectorPanel } from './instagram-director/InstagramDirectorPanel';
+import type { DirectorAsset, DirectorImportPlan } from './lib/instagramDirector';
+import { DirectorTimelineScene, DirectorTimelineStrip, directorDuration } from './instagram-director/DirectorTimelineScene';
 import { fxSupport, type FxInstance } from './scene/fx';
 import {
   blobsToZipFile,
@@ -200,6 +203,8 @@ export function App() {
   const [projectName, setProjectName] = useState('');
   const [projectRecords, setProjectRecords] = useState<ProjectRecord[]>([]);
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [directorImportOpen, setDirectorImportOpen] = useState(false);
+  const [directorAsset, setDirectorAsset] = useState<DirectorAsset | null>(null);
   const [projectStatus, setProjectStatus] = useState('');
   // Render history (Phase 7). Job ids started in this page session; reconciliation must not touch them.
   const [renderRecords, setRenderRecords] = useState<RenderRecord[]>([]);
@@ -395,6 +400,32 @@ export function App() {
     });
   };
 
+  const handleApplyDirectorAsset = (plan: DirectorImportPlan, asset: DirectorAsset) => {
+    setBrandName(plan.brandName);
+    if (plan.sourceUrl) setUrl(plan.sourceUrl);
+    if (plan.activeSite) setActiveSite(plan.activeSite);
+    const firstFrame = asset.frames[0];
+    setHeadline(asset.caption || firstFrame?.visual || plan.creativeDirection);
+    setShout(firstFrame?.on_screen_text || asset.objective);
+    setCtaText(asset.cta || '');
+    const match = PRESETS.find((item) => item.width === asset.canvas.width && item.height === asset.canvas.height);
+    if (match) setPreset(match);
+    const isTimeline = (asset.type === 'reel' || asset.type === 'story_sequence') && asset.frames.length > 0;
+    setDirectorAsset(isTimeline ? asset : null);
+    if (isTimeline) {
+      setDuration(directorDuration(asset));
+      if (asset.export?.fps === 24 || asset.export?.fps === 30 || asset.export?.fps === 60) setStudioFps(asset.export.fps);
+    }
+    setApprovals({});
+    setCarouselApprovedFp(null);
+    setPlaying(false);
+    setProgress(0);
+    setDirectorImportOpen(false);
+    setScrapeStatus(isTimeline
+      ? 'Director timeline loaded. Review the timed storyboard, then approve before MP4 export.'
+      : 'Imported ' + asset.type.replace('_', ' ') + ' direction. Review the creative before export.');
+  };
+
   const handleInstallPack = async (files: FileList | null) => {
     if (!files || !files[0]) return;
     try {
@@ -566,6 +597,7 @@ export function App() {
       panoramaUrl: panoData,
       slideCount,
       fx: activeFx,
+      ...(directorAsset ? { directorTimeline: true, asset: directorAsset } : {}),
     };
   };
 
@@ -1226,6 +1258,7 @@ export function App() {
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <button className="btn-sm" onClick={() => setDirectorImportOpen(true)} title="Import an Instagram Director storyboard JSON" style={{ padding: '5px 10px', background: '#1c1c22', color: '#f4f4f6', border: '1px solid #77778a' }}>Director Import</button>
           <button
             className="btn-sm"
             onClick={handleExportMp4}
@@ -1256,6 +1289,7 @@ export function App() {
           <span className="step-badge">{allTemplates.length} Style Templates · {template.name}</span>
         </div>
       </header>
+      {directorImportOpen && <InstagramDirectorPanel onClose={() => setDirectorImportOpen(false)} onApply={handleApplyDirectorAsset} />}
       {historyOpen && (
         <RenderHistoryPanel
           records={renderRecords}
@@ -1905,7 +1939,14 @@ export function App() {
         <main className="main-area">
           <div className="stage">
             <div className="canvas scene-canvas" style={canvasStyle}>
-              {/* Shared scene — identical component to the MP4 export */}
+              {directorAsset && <div style={{ position:'absolute', zIndex:9, top:8, left:8, display:'flex', gap:8, alignItems:'center', background:'rgba(0,0,0,.72)', color:'#fff', padding:'6px 9px', borderRadius:6, fontSize:11 }}>
+                <strong>DIRECTOR TIMELINE · {directorAsset.frames.length} SHOTS</strong>
+                <button className="btn-sm" onClick={() => { setDirectorAsset(null); setApprovals({}); setProgress(0); }} style={{ padding:'3px 7px' }}>Use Studio renderer</button>
+              </div>}
+              {/* Shared scene — identical component to the MP4 export, or the Director shot timeline */}
+              {directorAsset ? (
+                <DirectorTimelineScene asset={directorAsset} brandName={brandName} progress={progress} durationSec={duration} width={preset.width} height={preset.height} />
+              ) : (
               <PreviewScene
                 width={preset.width}
                 height={preset.height}
@@ -1930,6 +1971,7 @@ export function App() {
                 fx={activeFx}
                 fps={studioFps}
               />
+              )}
               {/* Safe zones */}
               {showSafe && (
                 <div className="overlay">
@@ -1979,6 +2021,14 @@ export function App() {
             </div>
           </div>
 
+          {directorAsset && (
+            <DirectorTimelineStrip
+              asset={directorAsset}
+              durationSec={duration}
+              progress={progress}
+              onSeek={(next) => { setPlaying(false); setProgress(next); }}
+            />
+          )}
           <div className="controls">
             <button className="play-btn" onClick={() => setPlaying((p) => !p)}>
               {playing ? '⏸' : '▶'}
