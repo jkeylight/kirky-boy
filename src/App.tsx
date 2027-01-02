@@ -62,6 +62,8 @@ import {
   type ProjectState,
 } from './lib/projectStore';
 import { creativeFingerprint } from './lib/review';
+import { InstagramDirectorPanel } from './instagram-director/InstagramDirectorPanel';
+import type { DirectorAsset, DirectorImportPlan } from './lib/instagramDirector';
 import { fxSupport, type FxInstance } from './scene/fx';
 import {
   blobsToZipFile,
@@ -200,6 +202,7 @@ export function App() {
   const [projectName, setProjectName] = useState('');
   const [projectRecords, setProjectRecords] = useState<ProjectRecord[]>([]);
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [directorImportOpen, setDirectorImportOpen] = useState(false);
   const [projectStatus, setProjectStatus] = useState('');
   // Render history (Phase 7). Job ids started in this page session; reconciliation must not touch them.
   const [renderRecords, setRenderRecords] = useState<RenderRecord[]>([]);
@@ -393,6 +396,24 @@ export function App() {
       saveActiveFxIds(next);
       return next;
     });
+  };
+
+  const handleApplyDirectorAsset = (plan: DirectorImportPlan, asset: DirectorAsset) => {
+    setBrandName(plan.brandName);
+    if (plan.sourceUrl) setUrl(plan.sourceUrl);
+    if (plan.activeSite) setActiveSite(plan.activeSite);
+    const firstFrame = asset.frames[0];
+    setHeadline(asset.caption || firstFrame?.visual || plan.creativeDirection);
+    setShout(firstFrame?.on_screen_text || asset.objective);
+    setCtaText(asset.cta || '');
+    const match = PRESETS.find((item) => item.width === asset.canvas.width && item.height === asset.canvas.height);
+    if (match) setPreset(match);
+    setApprovals({});
+    setCarouselApprovedFp(null);
+    setPlaying(false);
+    setProgress(0);
+    setDirectorImportOpen(false);
+    setScrapeStatus('Imported ' + asset.type.replace('_', ' ') + ' direction. Review the creative before export.');
   };
 
   const handleInstallPack = async (files: FileList | null) => {
@@ -1226,6 +1247,7 @@ export function App() {
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <button className="btn-sm" onClick={() => setDirectorImportOpen(true)} title="Import an Instagram Director storyboard JSON" style={{ padding: '5px 10px', background: '#1c1c22', color: '#f4f4f6', border: '1px solid #77778a' }}>Director Import</button>
           <button
             className="btn-sm"
             onClick={handleExportMp4}
@@ -1256,6 +1278,7 @@ export function App() {
           <span className="step-badge">{allTemplates.length} Style Templates · {template.name}</span>
         </div>
       </header>
+      {directorImportOpen && <InstagramDirectorPanel onClose={() => setDirectorImportOpen(false)} onApply={handleApplyDirectorAsset} />}
       {historyOpen && (
         <RenderHistoryPanel
           records={renderRecords}
