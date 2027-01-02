@@ -29,7 +29,7 @@ The current `KirkyScene` is a continuous, progress-driven single-scene renderer.
 ## Current import UI
 `src/instagram-director/InstagramDirectorPanel.tsx` provides the toolbar-launched JSON import panel. It validates the file through the pure adapter, lets the user select an asset, and displays ordered storyboard frames and production notes. Applying an asset updates Studio brand/copy and selects a preset only when canvas dimensions exactly match an existing preset. It clears prior approval fingerprints so the imported creative must pass Review again.
 
-The current UI is an inspection and copy handoff, not a shot renderer. Reel/Story frame timing and direction remain visible in the panel; they are not exported as a multi-shot timeline. The selected handoff is not yet persisted as a full storyboard object in saved projects.
+The current UI includes a dedicated Reel/Story shot timeline. Each storyboard frame is assigned a time window, can be selected directly in the timeline strip, and is rendered by the same `DirectorTimelineScene` in the live preview and Remotion export. The renderer displays the shot's on-screen text, visual direction, purpose, and available camera/lighting/composition/typography notes. The current handoff schema carries descriptive art direction rather than generated media URLs, so this stage renders a designed typographic storyboard treatment; it does not synthesize or attach finished photographic/video assets. The selected handoff is not yet persisted as a full storyboard object in saved projects.
 
 ## Code
 `src/lib/instagramDirector.ts` contains the pure validator and mapper. It deliberately has no React, DOM, storage, or renderer dependency so it can be unit-tested independently.
